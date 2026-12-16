@@ -1,3 +1,5 @@
+from fastapi.responses import RedirectResponse
+
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from app.schemas import TextQARequest, QAResponse
 from app.services.gemini_service import generate_answer
@@ -8,6 +10,14 @@ app = FastAPI(
     description="Async REST API for querying text and PDF documents using Google Gemini.",
     version="1.0.0",
 )
+
+
+
+@app.get("/", include_in_schema=False)
+async def root():
+    return RedirectResponse(url="/docs")
+
+
 
 
 @app.get("/health", tags=["System"])
